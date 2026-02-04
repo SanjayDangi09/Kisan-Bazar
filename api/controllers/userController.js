@@ -181,7 +181,8 @@ exports.deleteUser = async (req, res) => {
         .json({ success: false, message: "User not found" });
     }
 
-    await user.remove();
+    // await user.remove();
+    await user.deleteOne();
 
     res.json({
       success: true,

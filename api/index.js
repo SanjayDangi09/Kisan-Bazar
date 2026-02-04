@@ -1,7 +1,12 @@
+const dotenv = require("dotenv");
+dotenv.config();
+
+console.log("JWT_EXPIRE value:", process.env.JWT_EXPIRE);
+
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const dotenv = require("dotenv");
+// const dotenv = require("dotenv");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
@@ -11,10 +16,15 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const connectDB = require("./db/connection");
 
 // Load environment variables
-dotenv.config();
+// dotenv.config();
+
+// dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+const farmerRoutes = require("./routes/userRoutes");
+app.use("/api/farmers", userRoutes);
 
 // Middleware
 app.use(cors());
@@ -39,3 +49,4 @@ app.use("/api/categories", categoryRoutes);
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+

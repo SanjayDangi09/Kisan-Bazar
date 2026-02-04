@@ -59,11 +59,11 @@ const Footer = () => {
             <ul className="space-y-4 text-gray-400">
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-green-400 mt-1" />
-                <span>Lahore, Punjab Pakistan</span>
+                <span>Jaipur, Rajasthan, India </span>
               </li>
               <li className="flex items-center gap-3">
                 <FaPhone className="text-green-400" />
-                <span>03241441444</span>
+                <span>9358783308</span>
               </li>
               <li className="flex items-center gap-3">
                 <FaEnvelope className="text-green-400" />

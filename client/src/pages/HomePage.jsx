@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect } from "react"; // Keep useEffect from react
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getProducts } from "../redux/slices/productSlice";
@@ -11,27 +11,55 @@ import FarmerCard from "../components/FarmerCard";
 import Loader from "../components/Loader";
 import { FaLeaf, FaUsers, FaShoppingBasket, FaHandshake } from "react-icons/fa";
 
+// Ensure HomePage is declared ONLY ONCE as a functional component
 const HomePage = () => {
   const dispatch = useDispatch();
 
-  const { products, loading: productLoading } = useSelector(
-    (state) => state.products
-  );
-  const { farmers, loading: farmerLoading } = useSelector(
-    (state) => state.farmers
-  );
-  const { categories } = useSelector((state) => state.categories);
+  // Get data and loading states from Redux
+  const {
+    products,
+    loading: productLoading,
+    error: productError,
+  } = useSelector((state) => state.products);
+  const {
+    farmers,
+    loading: farmerLoading,
+    error: farmerError,
+  } = useSelector((state) => state.farmers);
+  const {
+    categories,
+    loading: categoryLoading,
+    error: categoryError,
+  } = useSelector((state) => state.categories);
 
+  // Use the Redux useEffect to dispatch actions for all data
   useEffect(() => {
     dispatch(getProducts({ limit: 8 }));
     dispatch(getAllFarmers());
     dispatch(getCategories());
-  }, [dispatch]);
+  }, [dispatch]); // Dependency array should include dispatch
 
-  if (productLoading || farmerLoading) {
+  // Combine loading and error checks
+  if (productLoading || farmerLoading || categoryLoading) {
     return <Loader />;
   }
 
+  // Display a general error if any data fetching failed
+  if (productError || farmerError || categoryError) {
+    return (
+      <div className="text-center py-20 text-red-600">
+        <h2 className="text-2xl font-bold mb-4">Oops! Something went wrong.</h2>
+        <p className="text-lg">
+          Could not load all data. Please try again later.
+        </p>
+        {productError && <p>Products error: {productError}</p>}
+        {farmerError && <p>Farmers error: {farmerError}</p>}
+        {categoryError && <p>Categories error: {categoryError}</p>}
+      </div>
+    );
+  }
+
+  // This is the ONLY return statement for your component
   return (
     <div>
       <section className="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-green-50 to-white">
@@ -61,6 +89,11 @@ const HomePage = () => {
               <br className="hidden md:block" />
               Support local agriculture and enjoy seasonal variety.
             </p>
+
+            <p className="text-base  md:text-lg text-gray-600 mb-10">
+              "When You Eat Today , Thank a Farmer"
+            </p>
+
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 to="/products"
@@ -98,7 +131,7 @@ const HomePage = () => {
 
             <div className="glass p-4 rounded-2xl text-center transition-transform duration-300 shadow-lg hover:shadow-xl">
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FaUsers className="text-green-500 text-3xl" />
+                <FaUsers className="text-blue-500 text-3xl" />
               </div>
               <h3 className="text-xl font-semibold mb-4">
                 Support Local Farmers
@@ -135,6 +168,8 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* Featured Products Section */}
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-12">
@@ -150,7 +185,8 @@ const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.length > 0 ? (
+            {/* Added products && check as discussed previously */}
+            {products && products.length > 0 ? (
               products
                 .slice(0, 4)
                 .map((product) => (
@@ -176,6 +212,7 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Browse By Category Section */}
       <section className="py-24 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center text-gray-800 mb-16">
@@ -183,7 +220,8 @@ const HomePage = () => {
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {categories.length > 0 ? (
+            {/* Added categories && check */}
+            {categories && categories.length > 0 ? (
               categories.map((category) => (
                 <Link
                   key={category._id}
@@ -214,6 +252,7 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Our Farmers Section */}
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-12">
@@ -227,7 +266,8 @@ const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {farmers.length > 0 ? (
+            {/* Added farmers && check */}
+            {farmers && farmers.length > 0 ? (
               farmers
                 .slice(0, 3)
                 .map((farmer) => (

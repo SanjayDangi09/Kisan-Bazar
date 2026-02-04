@@ -11,37 +11,37 @@ import { member1, member2, member3, member4, member5 } from "../assets";
 const teamMembers = [
   {
     id: 1,
-    name: "Ahad Ali",
+    name: "Sanjay Dangi",
     pic: member1,
-    linkedin: "https://www.linkedin.com/in/ahadalireach/",
+    linkedin: "https://www.linkedin.com/in/sanjaydangi93/",
   },
   {
     id: 2,
-    name: "Muteeb Haider",
+    name: "Prateek sen",
     pic: member2,
     linkedin: "https://www.linkedin.com/in/mateeb-haider-233b6b254/",
   },
 
-  {
-    id: 3,
-    name: "Ali Mahmood Rana",
-    pic: member3,
-    linkedin: "https://www.linkedin.com/in/ali-mahmood-rana-7093322a7/",
-  },
+  // {
+  //   id: 3,
+  //   name: "Ali Mahmood Rana",
+  //   pic: member3,
+  //   linkedin: "https://www.linkedin.com/in/ali-mahmood-rana-7093322a7/",
+  // },
 
-  {
-    id: 4,
-    name: "Muhammad Basit",
-    pic: member4,
-    linkedin: "https://www.linkedin.com/in/muhammad-basit-nazir-2aba93254/",
-  },
+  // {
+  //   id: 4,
+  //   name: "Muhammad Basit",
+  //   pic: member4,
+  //   linkedin: "https://www.linkedin.com/in/muhammad-basit-nazir-2aba93254/",
+  // },
 
-  {
-    id: 5,
-    name: "Kamran Azhar",
-    pic: member5,
-    linkedin: "https://www.linkedin.com/in/kamranazhar/",
-  },
+  // {
+  //   id: 5,
+  //   name: "Kamran Azhar",
+  //   pic: member5,
+  //   linkedin: "https://www.linkedin.com/in/kamranazhar/",
+  // },
 ];
 
 const AboutPage = () => {
@@ -221,13 +221,13 @@ const AboutPage = () => {
         </section>
 
         <section className="mb-32">
-          <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">
+          <h2 className="text-4xl font-bold text-center mb-4 text-gray-900 ">
             Meet Our Team
           </h2>
           <p className="text-center text-gray-600 text-xl mb-16">
             Passionate people behind KisanBazar
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 ">
             {teamMembers.map((member) => (
               <div
                 key={member.id}

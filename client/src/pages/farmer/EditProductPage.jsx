@@ -12,6 +12,7 @@ import { getCategories } from "../../redux/slices/categorySlice";
 import Loader from "../../components/Loader";
 import { FaArrowLeft, FaUpload, FaTimes } from "react-icons/fa";
 
+
 const EditProductPage = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
@@ -148,6 +149,7 @@ const EditProductPage = () => {
       </div>
     );
   }
+
 
   return (
     <div className="container mx-auto px-4 py-8">

@@ -1,9 +1,19 @@
+const bcrypt = require("bcryptjs");
+
 const User = require("../models/UserModel");
 const jwt = require("jsonwebtoken");
 
+// const generateToken = (id) => {
+//   return jwt.sign({ id }, process.env.JWT_SECRET, {
+//     expiresIn: process.env.JWT_EXPIRE,
+//   });
+// };
+
+// console.log("JWT_EXPIRE value:", process.env.JWT_EXPIRE);
+
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRE,
+    expiresIn: process.env.JWT_EXPIRE || "1d",
   });
 };
 
@@ -48,7 +58,7 @@ exports.register = async (req, res) => {
       res.status(400).json({ success: false, message: "Invalid user data" });
     }
   } catch (error) {
-    console.error(error);
+    console.log("REGISTER ERROR:", error);
     res
       .status(500)
       .json({ success: false, message: "Server error", error: error.message });
@@ -70,7 +80,8 @@ exports.login = async (req, res) => {
         .json({ success: false, message: "Invalid credentials" });
     }
 
-    const isMatch = await user.matchPassword(password);
+    // const isMatch = await user.matchPassword(password);
+    const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
       return res

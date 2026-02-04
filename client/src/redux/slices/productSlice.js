@@ -4,6 +4,20 @@ import { toast } from "react-toastify";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+
+export const getFarmerProfile = createAsyncThunk(
+  "farmer/getFarmerProfile",
+  async (farmerId, { rejectWithValue }) => {
+    try {
+      const { data } = await axios.get(`${API_URL}/farmerprofiles/${farmerId}`);
+      return data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || error.message);
+    }
+  }
+);
+
+
 export const getProducts = createAsyncThunk(
   "products/getProducts",
   async (params = {}, { rejectWithValue }) => {
